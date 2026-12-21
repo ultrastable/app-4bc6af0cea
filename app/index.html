@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Street Cleanup Signup</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #4CAF50;
+        }
+        form {
+            max-width: 400px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        input[type="text"] {
+            width: calc(100% - 22px);
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+        li {
+            background: #fff;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 4px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+<meta name="description" content="Sign Up for Monthly Street Cleanup"><meta property="og:title" content="Street Cleanup Signup"><meta property="og:type" content="website"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)"></head>
+<body>
+    <h1>Sign Up for Monthly Street Cleanup</h1>
+    <form id="signupForm">
+        <input type="text" id="name" placeholder="Your Name" required aria-label="Your Name">
+        <input type="submit" value="Sign Up">
+    </form>
+    <ul id="participantsList"></ul>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('signupForm');
+            const nameInput = document.getElementById('name');
+            const participantsList = document.getElementById('participantsList');
+
+            // Load existing participants from localStorage
+            const participants = JSON.parse(localStorage.getItem('participants')) || [];
+            participants.forEach(participant => addParticipantToList(participant));
+
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+                const name = nameInput.value.trim();
+                if (name) {
+                    participants.push(name);
+                    localStorage.setItem('participants', JSON.stringify(participants));
+                    addParticipantToList(name);
+                    nameInput.value = '';
+                }
+            });
+
+            function addParticipantToList(name) {
+                const li = document.createElement('li');
+                li.textContent = name;
+                participantsList.appendChild(li);
+            }
+        });
+    </script>
+</body>
+</html>
